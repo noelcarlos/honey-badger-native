@@ -1,0 +1,47 @@
+name: Build and Publish honey-badger-native
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    # Como en honey-badger-react: sin esto GITHUB_TOKEN es de solo lectura y publicar en GitHub Packages da 403.
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4 # versión: campo packageManager de package.json
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@noelcarlos'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck and test
+        run: pnpm typecheck && pnpm test
+
+      - name: Build and publish
+        # Una versión ya publicada no se vuelve a publicar (hay que subirla en package.json); cualquier otro error falla.
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if npm view "@noelcarlos/honey-badger-native@$V" version >/dev/null 2>&1; then
+            echo "La versión $V ya está publicada: sube la versión en package.json para publicar otra."
+          else
+            pnpm publish --no-git-checks
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

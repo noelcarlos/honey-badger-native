@@ -1,0 +1,3 @@
+# Scripts de instalación: ninguno hace falta (esbuild trae su binario como paquete de la plataforma).
+allowBuilds:
+  esbuild: false
