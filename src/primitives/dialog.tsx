@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, Text, View } from 'react-native';
 
 import { cn } from '../utils';
 
@@ -20,25 +20,26 @@ interface DialogProps {
 function Dialog({ open, onOpenChange, title, description, closeLabel, placement = 'sheet', className, children }: DialogProps) {
   return (
     <Modal transparent visible={open} animationType={placement === 'sheet' ? 'slide' : 'fade'} onRequestClose={() => onOpenChange(false)}>
-      {/* With a field inside, the keyboard must push the sheet up instead of covering it (Android too). */}
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1">
-      <View className={cn('flex-1 bg-black/50', placement === 'sheet' ? 'justify-end' : 'justify-center p-6')}>
-        <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} className="absolute inset-0" onPress={() => onOpenChange(false)} />
-        <View
-          accessibilityViewIsModal
-          role="dialog"
-          aria-label={title}
-          className={cn('gap-4 bg-popover p-6', placement === 'sheet' ? 'rounded-t-3xl pb-10' : 'rounded-3xl', className)}
-        >
-          <View className="gap-1">
-            <Text accessibilityRole="header" className="text-xl font-semibold text-popover-foreground">
-              {title}
-            </Text>
-            {description ? <Text className="text-base text-muted-foreground">{description}</Text> : null}
+      {/* With a field inside, the keyboard must push the sheet up instead of covering it. In a Modal on Android only
+          `padding` does it (`height` leaves the sheet under the keyboard): checked on an emulator. */}
+      <KeyboardAvoidingView behavior="padding" className="flex-1">
+        <View className={cn('flex-1 bg-black/50', placement === 'sheet' ? 'justify-end' : 'justify-center p-6')}>
+          <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} className="absolute inset-0" onPress={() => onOpenChange(false)} />
+          <View
+            accessibilityViewIsModal
+            role="dialog"
+            aria-label={title}
+            className={cn('gap-4 bg-popover p-6', placement === 'sheet' ? 'rounded-t-3xl pb-10' : 'rounded-3xl', className)}
+          >
+            <View className="gap-1">
+              <Text accessibilityRole="header" className="text-xl font-semibold text-popover-foreground">
+                {title}
+              </Text>
+              {description ? <Text className="text-base text-muted-foreground">{description}</Text> : null}
+            </View>
+            {children}
           </View>
-          {children}
         </View>
-      </View>
       </KeyboardAvoidingView>
     </Modal>
   );
