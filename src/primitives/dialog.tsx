@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, Text, View } from 'react-native';
 
 import { cn } from '../utils';
 
@@ -20,6 +20,8 @@ interface DialogProps {
 function Dialog({ open, onOpenChange, title, description, closeLabel, placement = 'sheet', className, children }: DialogProps) {
   return (
     <Modal transparent visible={open} animationType={placement === 'sheet' ? 'slide' : 'fade'} onRequestClose={() => onOpenChange(false)}>
+      {/* With a field inside, the keyboard must push the sheet up instead of covering it (Android too). */}
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1">
       <View className={cn('flex-1 bg-black/50', placement === 'sheet' ? 'justify-end' : 'justify-center p-6')}>
         <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} className="absolute inset-0" onPress={() => onOpenChange(false)} />
         <View
@@ -37,6 +39,7 @@ function Dialog({ open, onOpenChange, title, description, closeLabel, placement 
           {children}
         </View>
       </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
