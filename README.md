@@ -9,14 +9,14 @@ Repo propio y publicada en GitHub Packages bajo `@noelcarlos`, como honey-badger
 
 | Componente | Qué es |
 |---|---|
-| `Button` | Variantes y tamaños de honey-badger-react (`default`, `outline`, `ghost`, `secondary`, `destructive`, `link`). En táctil, 56 dp por defecto |
+| `Button` | Variantes y tamaños de honey-badger-react (`default`, `outline`, `ghost`, `secondary`, `destructive`, `link`); `ghost` lleva el texto en `primary`, para que se lea como acción. En táctil, 56 dp por defecto |
 | `Card` (+ `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) | Las mismas partes que en la web |
 | `InputField` / `Input` | Etiqueta + campo + ayuda o error (el error se anuncia). Controlado, sin react-hook-form |
-| `IncrementalStepperCounter` | El *stepper* +/−: botones grandes y "ajustable" para el lector de pantalla. `stepValue` sin ruido de decimales |
+| `IncrementalStepperCounter` | El *stepper* +/−: botones grandes (`secondary`) y "ajustable" para el lector de pantalla. `stepValue` sin ruido de decimales |
 | `Dialog` | Hoja desde abajo (`sheet`) o centrado; el fondo y el botón atrás lo cierran |
 | `Badge` | Variantes de la web y `reward` (ámbar, solo recompensas) |
 | `ListItem` | Fila de lista de 56 dp como mínimo; con `onPress`, es un botón |
-| `SegmentedControl` | Controlado (`value` / `onValueChange`); grupo de opciones para el lector de pantalla |
+| `SegmentedControl` | Controlado (`value` / `onValueChange`); la opción elegida va rellena de `primary`; grupo de opciones para el lector de pantalla |
 | `Notice` | Aviso dentro de la pantalla; `destructive` se anuncia al aparecer |
 | `TimerDisplay` / `formatTime` | El número grande del temporizador, con cifras de ancho fijo |
 | `Text`, `cn`, `TOKENS` | Texto con el color del tema, la unión de clases de honey-badger-react y la lista de tokens |

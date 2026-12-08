@@ -64,11 +64,11 @@ function IncrementalStepperCounter({
         onAccessibilityAction={(e) => change(e.nativeEvent.actionName === 'increment' ? step : -step)}
         className="flex-row items-center gap-3"
       >
-        <Button variant="outline" size="icon" accessibilityLabel={decrementLabel} disabled={value <= min} onPress={() => change(-step)}>
+        <Button variant="secondary" size="icon" accessibilityLabel={decrementLabel} disabled={value <= min} onPress={() => change(-step)}>
           −
         </Button>
         <Text className="min-w-24 flex-1 text-center text-3xl font-semibold tabular-nums text-foreground">{text}</Text>
-        <Button variant="outline" size="icon" accessibilityLabel={incrementLabel} disabled={value >= max} onPress={() => change(step)}>
+        <Button variant="secondary" size="icon" accessibilityLabel={incrementLabel} disabled={value >= max} onPress={() => change(step)}>
           +
         </Button>
       </View>

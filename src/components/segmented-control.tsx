@@ -16,7 +16,10 @@ interface SegmentedControlProps<T extends string = string> {
   className?: string;
 }
 
-/** Same name as honey-badger-react's; here controlled (value / onValueChange). A radio group for screen readers. */
+/**
+ * Same name as honey-badger-react's; here controlled (value / onValueChange). A radio group for screen readers. The
+ * selected option is filled with `primary`: white on light gray could not be told apart (0.2.0).
+ */
 function SegmentedControl<T extends string>({ options, value, onValueChange, label, className }: SegmentedControlProps<T>) {
   return (
     <View role="radiogroup" aria-label={label} className={cn('flex-row gap-1 rounded-2xl bg-muted p-1', className)}>
@@ -29,9 +32,9 @@ function SegmentedControl<T extends string>({ options, value, onValueChange, lab
             aria-checked={selected}
             accessibilityState={{ checked: selected }}
             onPress={() => !selected && onValueChange(o.value)}
-            className={cn('h-12 flex-1 items-center justify-center rounded-xl', selected && 'bg-card')}
+            className={cn('h-12 flex-1 items-center justify-center rounded-xl', selected && 'bg-primary')}
           >
-            <Text className={cn('text-base font-medium', selected ? 'text-foreground' : 'text-muted-foreground')}>{o.label}</Text>
+            <Text className={cn('text-base', selected ? 'font-semibold text-primary-foreground' : 'font-medium text-muted-foreground')}>{o.label}</Text>
           </Pressable>
         );
       })}

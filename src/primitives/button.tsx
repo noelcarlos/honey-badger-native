@@ -6,7 +6,7 @@ import { cn } from '../utils';
 
 /**
  * Same variants and sizes as honey-badger-react. On touch the default size is bigger: 56 dp, to use with one hand
- * (and sweaty hands).
+ * (and sweaty hands). `ghost` has its text in `primary`, so that it reads as an action and not as plain text (0.2.0).
  */
 const buttonVariants = cva('flex-row items-center justify-center gap-2 rounded-2xl border border-transparent', {
   variants: {
@@ -35,7 +35,7 @@ const buttonTextVariants = cva('text-center font-semibold', {
     variant: {
       default: 'text-primary-foreground',
       outline: 'text-foreground',
-      ghost: 'text-foreground',
+      ghost: 'text-primary',
       secondary: 'text-secondary-foreground',
       destructive: 'text-destructive-foreground',
       link: 'text-primary underline',
