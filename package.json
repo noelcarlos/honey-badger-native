@@ -1,8 +1,8 @@
 {
   "name": "@noelcarlos/honey-badger-native",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Noel Carlos shared React Native component library (NativeWind), sister of honey-badger-react.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
